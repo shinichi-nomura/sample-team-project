@@ -3604,9 +3604,15 @@ body:has(.manegement)>.particles {
   margin: 12px 0;
   font-size: 34px;
   letter-spacing: 6px;
+  text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
+}
+
+.company-information .mg-titles-1 {
+  color: #9AFCFF;
 }
 
 .company-information .mg-p {
+  color: #FFE100;
   font-size: 26px;
   letter-spacing: 6px;
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
@@ -3614,15 +3620,17 @@ body:has(.manegement)>.particles {
 
 .company-information .mg-p2 {
   font-size: 20px;
+  text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
 .manegement .consult-button {
-  color: black;
+  color: #9AFCFF;
   text-decoration: none;
   background-color: white;
   padding: 8px 14px;
   border-radius: 8px;
   letter-spacing: 2px;
+  text-shadow: 0.5px 0.5px 0.5px black, -0.5px -0.5px 0.5px black, -0.5px 0.5px 0.5px black, 0.5px -0.5px 0.5px black, 0.5px 0 0.5px black, -0.5px 0 0.5px black, 0 0.5px 0.5px black, 0 -1px 0 black;
 }
 
 .manegement .mg-details-1 {
@@ -3653,6 +3661,7 @@ body:has(.manegement)>.particles {
 .manegement .mg-details-1>.mg-detail>.mg-d-title {
   font-size: 20px;
   margin: 0;
+  text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
 .manegement .mg-details-1>.mg-detail>.mg-p {
@@ -3675,22 +3684,20 @@ body:has(.manegement)>.particles {
 
 .manegement .mg-faq {
   width: 100%;
+  max-width: 800px;
   min-width: 0;
+  margin: 0 auto;
   text-align: left;
 }
 
-.manegement .mg-faq + .mg-faq {
-  margin-top: 24px;
-}
-
 .manegement .mg-faq-question {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  align-items: start;
   gap: 12px;
   width: 100%;
   margin: 0;
-  padding: 16px 0;
+  padding: 16px 0 16px 80px;
   border: 0;
   background: transparent;
   color: #fff;
@@ -3698,13 +3705,29 @@ body:has(.manegement)>.particles {
   font-size: clamp(18px, 2.2vw, 28px);
   font-weight: normal;
   line-height: 1.6;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
+  text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
-.manegement .mg-faq-question > span:last-child {
+.manegement .mg-faq-question>span:last-child {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.manegement .mg-faq-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1.6em;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  text-shadow: none;
+}
+
+.manegement .mg-faq-question[aria-expanded="true"] .mg-faq-arrow {
+  transform: rotate(90deg);
 }
 
 .manegement .mg-faq-question:focus-visible {
@@ -3713,31 +3736,31 @@ body:has(.manegement)>.particles {
   border-radius: 4px;
 }
 
-.manegement .mg-faq-arrow {
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.manegement .mg-faq-question[aria-expanded="true"] .mg-faq-arrow {
-  transform: rotate(90deg);
-}
-
 .manegement .mg-faq-answer {
-  margin-top: 8px;
+  box-sizing: border-box;
+  width: calc(100% - 80px);
+  margin: 8px 0 0 80px;
   padding: clamp(16px, 2vw, 24px);
   border-radius: 12px;
   background: rgb(40 40 40 / 45%);
   color: #fff;
+  text-align: left;
+  text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
+}
+
+.manegement .mg-faq + .mg-faq {
+  margin-top: 8px;
 }
 
 .manegement .mg-faq-answer[hidden] {
   display: none;
 }
 
-.manegement .mg-faq-answer > p {
+.manegement .mg-faq-answer>p {
   margin: 0;
   font-size: clamp(16px, 1.6vw, 20px);
   line-height: 1.8;
+  text-align: left;
   overflow-wrap: anywhere;
 }
 
@@ -3758,6 +3781,7 @@ body:has(.manegement)>.particles {
 }
 
 .manegement .consult-page>.consult-button {
+  color: #FFE100;
   display: inline-block;
   margin: 4px;
   font-size: 18px;

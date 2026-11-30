@@ -435,7 +435,9 @@
       //pegasusアニメーション
       initPegasusAnimation();
       //eventPageアニメーション
-      initEventPageAnimation();
+      if (typeof initEventPageAnimation === "function") {
+        initEventPageAnimation();
+      }
       //contactアニメーション
       // お問い合わせは先に初期化済み
       //footerアニメーション
@@ -2076,8 +2078,10 @@
       status.textContent = '送信しています。そのままお待ちください。';
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 30000);
-      const options = { credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
-        headers: { 'X-Contact-Request': '1' } };
+      const options = {
+        credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
+        headers: { 'X-Contact-Request': '1' }
+      };
       try {
         if (!window.contactSecurity) throw new Error('確認機能を読み込めません。ページを再読み込みしてください。');
         const security = await window.contactSecurity.prepare();
@@ -2205,38 +2209,108 @@
   }
 
   // 企画・運営ページ：よくあるご質問
-(() => {
-  function initManagementFaq() {
-    document.querySelectorAll(".manegement .mg-faq").forEach((faq) => {
-      const button = faq.querySelector(".mg-faq-question");
-      const answer = faq.querySelector(".mg-faq-answer");
+  (() => {
+    function initManagementFaq() {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
 
-      if (!button || !answer || faq.dataset.faqReady === "true") return;
+      document.querySelectorAll(".manegement .mg-faq").forEach((faq) => {
+        const button = faq.querySelector(".mg-faq-question");
+        const answer = faq.querySelector(".mg-faq-answer");
 
-      faq.dataset.faqReady = "true";
+        if (!button || !answer || faq.dataset.faqReady === "true") return;
 
-      button.addEventListener("click", () => {
-        const isOpen = button.getAttribute("aria-expanded") === "true";
+        faq.dataset.faqReady = "true";
+        let animation = null;
 
-        button.setAttribute("aria-expanded", String(!isOpen));
-        answer.hidden = isOpen;
+        function refreshScrollTrigger() {
+          requestAnimationFrame(() => {
+            if (typeof ScrollTrigger !== "undefined") {
+              ScrollTrigger.refresh();
+            }
+          });
+        }
 
-      
-        requestAnimationFrame(() => {
-          if (typeof ScrollTrigger !== "undefined") {
-            ScrollTrigger.refresh();
+        // 現在表示されている高さ・余白・透明度を取得
+        function getFrame() {
+          const style = getComputedStyle(answer);
+
+          return {
+            height: `${answer.getBoundingClientRect().height}px`,
+            paddingTop: style.paddingTop,
+            paddingBottom: style.paddingBottom,
+            marginTop: style.marginTop,
+            marginBottom: style.marginBottom,
+            opacity: style.opacity,
+          };
+        }
+
+        function collapsedFrame() {
+          return {
+            height: "0px",
+            paddingTop: "0px",
+            paddingBottom: "0px",
+            marginTop: "0px",
+            marginBottom: "0px",
+            opacity: 0,
+          };
+        }
+
+        button.addEventListener("click", () => {
+          const opening = button.getAttribute("aria-expanded") !== "true";
+          // 連続クリック時は途中の高さから
+          const from = answer.hidden ? collapsedFrame() : getFrame();
+          if (animation) {
+            animation.cancel();
+            animation = null;
           }
+          button.setAttribute("aria-expanded", String(opening));
+          if (reduceMotion.matches) {
+            answer.hidden = !opening;
+            refreshScrollTrigger();
+            return;
+          }
+          // 本来の高さを測るため表示状態
+          answer.hidden = false;
+          const expanded = getFrame();
+          const to = opening ? expanded : collapsedFrame();
+          const currentAnimation = answer.animate(
+            [
+              {
+                ...from,
+                overflow: "hidden",
+              },
+              {
+                ...to,
+                overflow: "hidden",
+              },
+            ],
+            {
+              duration: opening ? 700 : 450,
+              easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+              fill: "both",
+            }
+          );
+          animation = currentAnimation;
+          currentAnimation.onfinish = () => {
+            if (animation !== currentAnimation) return;
+            answer.hidden = !opening;
+            // 固定した高さを解除し、文章の折り返しにも対応
+            currentAnimation.cancel();
+            animation = null;
+            refreshScrollTrigger();
+          };
         });
       });
-    });
-  }
+    }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initManagementFaq, {
-      once: true,
-    });
-  } else {
-    initManagementFaq();
-  }
-})();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initManagementFaq, {
+        once: true,
+      });
+    } else {
+      initManagementFaq();
+    }
+  })();
 }
