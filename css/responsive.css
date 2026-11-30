@@ -3218,8 +3218,17 @@
     margin-bottom: 8px;
   }
 
+  .manegement a {
+    font-size: 14px;
+  }
+
   .manegement .mg-titles {
     margin-top: -10px;
+  }
+
+  .manegement .mg-titles.res-br {
+    font-size: 20px;
+    margin: 0 0 -4px;
   }
 
   .manegement .mg-details-1>.mg-detail>.mg-d-title {
@@ -3647,13 +3656,18 @@
 
   .manegement {
     --mg-heading-size: clamp(19px, 4.4vw, 22px);
-    --mg-company-size: clamp(16px, 3.8vw, 19px);
+    --mg-company-size: clamp(14px, 3.6vw, 17px);
     --mg-letter-spacing: clamp(0px, 0.1vw, 0.5px);
     --mg-side-padding: clamp(8px, 2.4vw, 12px);
     --mg-card-gap: clamp(6px, 1.6vw, 8px);
     --mg-inner-padding: clamp(6px, 1.6vw, 8px);
     --mg-card-content-gap: clamp(8px, 2vw, 10px);
     --mg-faq-offset: clamp(4px, 1.6vw, 8px);
+  }
+
+  .manegement .company-infomation .mg-titles.company {
+    margin-top: -16px;
+    margin-bottom: -12px;
   }
 
   .manegement .consult-page>.mg-titles {

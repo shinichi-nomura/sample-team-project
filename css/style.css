@@ -3629,6 +3629,10 @@ textarea {
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
+.manegement .company-infomation .mg-p span {
+  color: pink;
+}
+
 .manegement .company-infomation .mg-p2 {
   font-size: clamp(16px, 1.67vw, 20px);
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
