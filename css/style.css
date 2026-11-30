@@ -259,7 +259,7 @@ header img {
   align-items: center;
   display: flex;
   flex-direction: row;
-  gap: clamp(8px, 1.3vw, 16px);
+  gap: clamp(10px, 1.5vw, 20px);
   list-style: none;
 }
 
@@ -3565,27 +3565,38 @@ textarea {
   text-decoration: underline;
 }
 
+/* management */
 .manegement {
+  --mg-heading-size: clamp(24px, 2.84vw, 34px);
+  --mg-company-size: clamp(18px, 2.17vw, 26px);
+  --mg-letter-spacing: clamp(1px, 0.5vw, 6px);
+  --mg-side-padding: clamp(20px, 3vw, 40px);
+  --mg-card-gap: clamp(16px, 2vw, 28px);
+  --mg-inner-padding: clamp(16px, 2vw, 24px);
+  --mg-card-content-gap: clamp(14px, 2vw, 24px);
+  --mg-faq-offset: clamp(32px, 6.67vw, 80px);
   position: relative;
   isolation: isolate;
   width: 100%;
   max-width: 1240px;
   margin: var(--page-header-height, 96px) auto 0;
   padding:
-    clamp(32px, 4vw, 58px) clamp(20px, 3vw, 40px) clamp(40px, 5vw, 72px);
+    clamp(24px, 4vw, 58px) var(--mg-side-padding) clamp(32px, 5vw, 72px);
   overflow: hidden;
   color: #fff;
   text-align: center;
+   z-index: 5;
 }
 
 .manegement>.management-background {
   position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
+  inset: 0;
+  z-index: 4;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
   margin: 0;
   filter: brightness(0.9);
   pointer-events: none;
@@ -3593,56 +3604,64 @@ textarea {
 
 .manegement>div {
   position: relative;
-  z-index: 1;
+  z-index: 5;
 }
 
-body:has(.manegement)>.particles {
-  display: none;
-}
-
-.mg-titles {
-  margin: 12px 0;
-  font-size: 34px;
-  letter-spacing: 6px;
+.manegement .mg-titles {
+  margin: clamp(6px, 1vw, 10px) 0;
+  font-size: var(--mg-heading-size);
+  letter-spacing: var(--mg-letter-spacing);
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
-.company-information .mg-titles-1 {
+.manegement .company-infomation .mg-titles-1 {
   color: #9AFCFF;
 }
 
-.company-information .mg-p {
+.manegement .company-infomation .mg-titles.company {
   color: #FFE100;
-  font-size: 26px;
-  letter-spacing: 6px;
+}
+
+.manegement .company-infomation .mg-p {
+  color: #FFE100;
+  font-size: var(--mg-company-size);
+  letter-spacing: var(--mg-letter-spacing);
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
-.company-information .mg-p2 {
-  font-size: 20px;
+.manegement .company-infomation .mg-p2 {
+  font-size: clamp(16px, 1.67vw, 20px);
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
 .manegement .consult-button {
+  display: block;
+  width: fit-content;
+  margin: clamp(16px, 2vw, 24px) auto 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
   color: #9AFCFF;
+  text-align: center;
   text-decoration: none;
   background-color: white;
-  padding: 8px 14px;
-  border-radius: 8px;
-  letter-spacing: 2px;
+  padding: clamp(6px, 0.67vw, 8px) clamp(10px, 1.17vw, 14px);
+  border-radius: clamp(6px, 0.67vw, 8px);
+  letter-spacing: clamp(0.25px, 0.167vw, 2px);
   text-shadow: 0.5px 0.5px 0.5px black, -0.5px -0.5px 0.5px black, -0.5px 0.5px 0.5px black, 0.5px -0.5px 0.5px black, 0.5px 0 0.5px black, -0.5px 0 0.5px black, 0 0.5px 0.5px black, 0 -1px 0 black;
 }
 
 .manegement .mg-details-1 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  gap: var(--mg-card-gap);
   align-items: stretch;
 }
 
-.mg-details-1 .mg-titles {
+.manegement .mg-details-1 .mg-titles {
   grid-column: 1 / -1;
-  margin: 40px 0 8px;
+  margin: clamp(24px, 3.33vw, 40px) 0 clamp(6px, 0.67vw, 8px);
   text-align: center;
 }
 
@@ -3650,8 +3669,8 @@ body:has(.manegement)>.particles {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: 24px;
-  padding: clamp(16px, 2vw, 24px);
+  gap: var(--mg-card-content-gap);
+  padding: var(--mg-inner-padding);
   border: 2px solid #fff;
   border-radius: 0;
   background: rgb(0 0 0 / 35%);
@@ -3659,13 +3678,13 @@ body:has(.manegement)>.particles {
 }
 
 .manegement .mg-details-1>.mg-detail>.mg-d-title {
-  font-size: 20px;
+  font-size: clamp(14px, 1.67vw, 18px);
   margin: 0;
   text-shadow: black 1px 1px 1px, black -1px -1px 1px, black -1px 1px 1px, black 1px -1px 1px, black 1px 0px 1px, black -1px 0px 1px, black 0px 1px 1px, black 0px -1px 1px;
 }
 
 .manegement .mg-details-1>.mg-detail>.mg-p {
-  font-size: 18px;
+  font-size: clamp(14px, 1.5vw, 18px);
   width: 100%;
   margin: 0;
   line-height: 1.8;
@@ -3673,13 +3692,13 @@ body:has(.manegement)>.particles {
   overflow-wrap: anywhere;
 }
 
-.mg-details-2 .mg-titles {
-  margin: 40px 0 8px;
+.manegement .mg-details-2 .mg-titles {
+  margin: clamp(24px, 3.33vw, 40px) 0 clamp(6px, 0.67vw, 8px);
   text-align: center;
 }
 
 .manegement .mg-details-2>.mg-p {
-  font-size: 24px;
+  font-size: clamp(18px, 2vw, 24px);
 }
 
 .manegement .mg-faq {
@@ -3694,10 +3713,10 @@ body:has(.manegement)>.particles {
   display: grid;
   grid-template-columns: 1em minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: clamp(6px, 1vw, 12px);
   width: 100%;
   margin: 0;
-  padding: 16px 0 16px 80px;
+  padding: clamp(10px, 1.33vw, 16px) 0 clamp(10px, 1.33vw, 16px) var(--mg-faq-offset);
   border: 0;
   background: transparent;
   color: #fff;
@@ -3738,10 +3757,10 @@ body:has(.manegement)>.particles {
 
 .manegement .mg-faq-answer {
   box-sizing: border-box;
-  width: calc(100% - 80px);
-  margin: 8px 0 0 80px;
-  padding: clamp(16px, 2vw, 24px);
-  border-radius: 12px;
+  width: calc(100% - var(--mg-faq-offset));
+  margin: clamp(4px, 0.67vw, 8px) 0 0 var(--mg-faq-offset);
+  padding: var(--mg-inner-padding);
+  border-radius: clamp(8px, 1vw, 12px);
   background: rgb(40 40 40 / 45%);
   color: #fff;
   text-align: left;
@@ -3749,7 +3768,7 @@ body:has(.manegement)>.particles {
 }
 
 .manegement .mg-faq + .mg-faq {
-  margin-top: 8px;
+  margin-top: clamp(4px, 0.67vw, 8px);
 }
 
 .manegement .mg-faq-answer[hidden] {
@@ -3768,24 +3787,23 @@ body:has(.manegement)>.particles {
   width: 100%;
   max-width: 800px;
   margin: clamp(32px, 4vw, 56px) auto 0;
-  padding: 20px;
-  border-radius: 24px;
-  background: rgb(40 40 40 / 45%);
+  padding: clamp(12px, 1.67vw, 20px);
+  border-radius: clamp(14px, 2vw, 24px);
+  background: rgb(55 55 55 / 65%);
   text-align: center;
 }
 
 .manegement .consult-page>.mg-titles {
-  margin: 12px;
-  font-size: 24px;
-  letter-spacing: 4px;
+  margin: clamp(6px, 1vw, 12px);
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: clamp(0.5px, 0.33vw, 4px);
 }
 
 .manegement .consult-page>.consult-button {
   color: #FFE100;
-  display: inline-block;
-  margin: 4px;
-  font-size: 18px;
-  letter-spacing: 2px;
+  margin: clamp(2px, 0.33vw, 4px) auto;
+  font-size: clamp(14px, 1.5vw, 18px);
+  letter-spacing: clamp(0.25px, 0.167vw, 2px);
 }
 
 @media (min-width: 768px) {
